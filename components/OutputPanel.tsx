@@ -1,0 +1,43 @@
+interface OutputPanelProps {
+  subject: string;
+  email: string;
+}
+
+export default function OutputPanel({
+  subject,
+  email,
+}: OutputPanelProps) {
+  if (!subject) return null;
+
+  return (
+    <section className="bg-black px-6 py-20">
+      <div className="mx-auto max-w-5xl">
+
+        <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8">
+
+          <h2 className="text-3xl font-bold text-white mb-8">
+            Generated Email
+          </h2>
+
+          <div className="mb-8">
+            <p className="text-gray-400 text-sm">
+              Subject
+            </p>
+
+            <h3 className="text-xl text-white mt-2">
+              {subject}
+            </h3>
+          </div>
+
+          <div className="border-t border-white/10 pt-8">
+            <pre className="whitespace-pre-wrap text-gray-300 font-sans">
+              {email}
+            </pre>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}
