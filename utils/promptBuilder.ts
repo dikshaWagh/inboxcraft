@@ -1,39 +1,81 @@
+const toneGuide: Record<string, string> = {
+  Professional:
+    "Use a formal, polished, and respectful tone. Avoid slang and keep the language professional.",
+
+  Friendly:
+    "Use a warm, conversational, and approachable tone while remaining professional.",
+
+  Confident:
+    "Highlight the candidate's strengths confidently without sounding arrogant or exaggerating achievements.",
+
+  Concise:
+    "Keep the email under 120 words. Use short sentences and get straight to the point.",
+
+  Enthusiastic:
+    "Show genuine excitement for the opportunity while maintaining professionalism.",
+};
+
 export function buildPrompt(
   linkedinProfile: string,
   background: string,
-  targetRole: string
+  targetRole: string,
+  tone: string
 ) {
   return `
 You are an expert career networking assistant.
 
-Your task is to generate:
+Your job is to write a personalized recruiter outreach email.
 
-1. A personalized cold email subject line
-2. A professional outreach email
-
-Recruiter's LinkedIn Profile:
+========================
+Recruiter's LinkedIn Profile
+========================
 ${linkedinProfile}
 
-Candidate Background:
+========================
+Candidate Background
+========================
 ${background}
 
-Target Role:
+========================
+Target Role
+========================
 ${targetRole}
 
-Requirements:
+========================
+Writing Style
+========================
+${toneGuide[tone]}
 
-- Mention specific details from recruiter profile
-- Sound natural and human
-- Keep email concise
-- Avoid generic AI wording
-- Under 200 words
-- Include a clear call-to-action
+Instructions:
 
-Return ONLY valid JSON.
+- Carefully analyze the recruiter's profile.
+- Personalize the email based on the recruiter's interests.
+- Connect the candidate's background naturally.
+- Do NOT invent facts.
+- Do NOT exaggerate experience.
+- Include a clear call-to-action.
+- Keep the email concise.
+- Match the requested writing style.
+
+IMPORTANT:
+
+Return ONLY a valid JSON object.
+
+Do NOT write:
+- Here is your email
+- Here are the emails
+- Any explanation
+- Markdown
+- Triple backticks
+
+The response MUST start with {
+and end with }
+
+Return exactly this format:
 
 {
-  "subject": "string",
-  "email": "string"
+  "subject": "Subject line here",
+  "email": "Complete email here"
 }
 `;
 }

@@ -3,6 +3,14 @@
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
 
+const toneOptions = [
+  "Professional",
+  "Friendly",
+  "Confident",
+  "Concise",
+  "Enthusiastic",
+];
+
 interface GenerateFormProps {
   setResult: React.Dispatch<
     React.SetStateAction<{
@@ -12,13 +20,16 @@ interface GenerateFormProps {
   >;
 }
 
+
+
 export default function GenerateForm({
   setResult,
 }: GenerateFormProps){
   const [loading, setLoading] = useState(false);
-  const [linkedinProfile, setLinkedinProfile] = useState("");
-  const [background, setBackground] = useState("");
-  const [targetRole, setTargetRole] = useState("");
+const [linkedinProfile, setLinkedinProfile] = useState("");
+const [background, setBackground] = useState("");
+const [targetRole, setTargetRole] = useState("");
+const [tone, setTone] = useState("Professional");
 
 const handleGenerate = async () => {
   try {
@@ -33,6 +44,7 @@ const handleGenerate = async () => {
         linkedinProfile,
         background,
         targetRole,
+        tone,
       }),
     });
 
@@ -100,24 +112,50 @@ const handleGenerate = async () => {
           </div>
 
           {/* Target Role */}
-          <div className="mb-10">
-            <label className="block text-white font-medium mb-3">
-              Target Role
-            </label>
+          
+          {/* Target Role */}
+<div className="mb-10">
+  <label className="block text-white font-medium mb-3">
+    Target Role
+  </label>
 
-            <input
-              type="text"
-              value={targetRole}
-              onChange={(e) => setTargetRole(e.target.value)}
-              placeholder="Product Designer"
-              className="w-full rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white placeholder:text-gray-500 outline-none focus:border-purple-500"
-            />
-          </div>
+  <input
+    type="text"
+    value={targetRole}
+    onChange={(e) => setTargetRole(e.target.value)}
+    placeholder="Product Designer"
+    className="w-full rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white placeholder:text-gray-500 outline-none focus:border-purple-500"
+  />
+</div>
 
+{/* Tone Selection */}
+<div className="mb-10">
+  <label className="block text-white font-medium mb-3">
+    Email Tone
+  </label>
+
+  <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+    {toneOptions.map((item) => (
+      <button
+        key={item}
+        type="button"
+        onClick={() => setTone(item)}
+        className={`rounded-xl border px-4 py-3 transition-all ${
+          tone === item
+            ? "border-purple-500 bg-purple-500 text-white"
+            : "border-white/10 bg-black/30 text-gray-300 hover:border-purple-400"
+        }`}
+      >
+        {item}
+      </button>
+    ))}
+  </div>
+</div>
           {/* CTA */}
           <button
+  disabled={loading}
             onClick={handleGenerate}
-            className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-6 py-4 text-lg font-semibold text-black transition-all hover:scale-[1.01]"
+            className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-white px-6 py-4 text-lg font-semibold text-black transition-all hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Sparkles
               size={18}
