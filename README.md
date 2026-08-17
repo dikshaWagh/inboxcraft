@@ -1,222 +1,95 @@
-# ✉️ InboxCraft
+# InboxCraft
 
-Generate personalized recruiter outreach emails in seconds using AI.
+InboxCraft is a tool for generating personalized cold outreach emails to recruiters. It uses Groq's LLM API to generate an email based on the recruiter's profile, your background, target role, and preferred tone.
 
-InboxCraft is an AI-powered outreach assistant that helps students, job seekers, and professionals craft personalized cold emails based on recruiter information, career goals, and communication style.
+## Features
 
----
+- Generate a personalized cold email based on recruiter profile, your background, target role, and tone
+- Heuristic quality score for the generated email (length, spam phrases, personalization, CTA clarity, subject line)
+- Copy the email as plain text or HTML
+- Sign in with Google and push the generated email directly into Gmail Drafts
 
-## 🚀 Features
+## Tech Stack
 
-- 🤖 AI-powered recruiter outreach email generation
-- 👤 Recruiter profile analysis
-- 📝 Candidate background customization
-- 🎯 Target role selection
-- 💼 Outreach purpose selection
-  - Apply for a Role
-  - Networking
-  - Referral Request
-  - Internship
-- 🎨 Email tone customization
-  - Professional
-  - Friendly
-  - Confident
-  - Concise
-  - Enthusiastic
-- 📩 Personalized subject line generation
-- ⚡ Fast AI responses using Groq
-- 🎨 Modern SaaS-inspired UI built with Tailwind CSS
-- 📱 Responsive design
-- 🔒 Server-side AI API integration with Next.js App Router
-
----
-
-# 📸 Preview
-
-## Hero Section
-
-A modern AI-inspired landing page featuring premium typography, gradients, and glassmorphism.
-
----
-
-## Email Generator
-
-Users provide:
-
-- Recruiter's LinkedIn profile
-- Their professional background
-- Target role
-- Outreach purpose
-- Preferred writing tone
-
-InboxCraft generates:
-
-- Personalized subject line
-- Tailored outreach email
-- Professional call-to-action
-
----
-
-# 🛠 Tech Stack
-
-## Frontend
-
-- Next.js 15 (App Router)
-- React
+- Next.js (App Router)
 - TypeScript
 - Tailwind CSS
-- Lucide React
+- NextAuth (Google OAuth)
+- Groq API (openai/gpt-oss-120b)
+- Gmail API
 
-## Backend
+## Getting Started
 
-- Next.js API Routes
+### Prerequisites
 
-## AI
+- Node.js 18 or later
+- A Groq API key (https://console.groq.com/keys)
+- A Google Cloud project with the Gmail API enabled and OAuth credentials
 
-- Groq API
-- Llama 3.3 70B (via Groq)
-
-## Deployment
-
-- Vercel
-
----
-
-# 📂 Project Structure
-
-```
-app/
-├── api/
-│   └── generate/
-│       └── route.ts
-├── page.tsx
-
-components/
-├── Hero.tsx
-├── GenerateForm.tsx
-├── OutputPanel.tsx
-├── HowItWorks.tsx
-├── ExampleTransformation.tsx
-├── Footer.tsx
-
-services/
-├── emailService.ts
-
-lib/
-├── ai.ts
-
-utils/
-├── promptBuilder.ts
-```
-
----
-
-# ⚙️ Environment Variables
-
-Create a `.env.local` file.
-
-```env
-GROQ_API_KEY=your_api_key_here
-```
-
----
-
-# 🧠 How It Works
-
-1. Paste the recruiter's LinkedIn profile.
-2. Enter your professional background.
-3. Specify your target role.
-4. Select your outreach purpose.
-5. Choose your preferred email tone.
-6. AI generates a personalized subject line and outreach email.
-
-```
-GenerateForm
-      │
-      ▼
-Next.js API Route
-      │
-      ▼
-Prompt Builder
-      │
-      ▼
-Groq AI (Llama 3.3)
-      │
-      ▼
-Generated Email
-```
-
----
-
-# 🚦 Getting Started
-
-Clone the repository
-
-```bash
-git clone https://github.com/yourusername/inboxcraft.git
-```
-
-Navigate into the project
-
-```bash
-cd inboxcraft
-```
-
-Install dependencies
+### Installation
 
 ```bash
 npm install
 ```
 
-Run the development server
+### Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```
+GROQ_API_KEY=your_groq_api_key
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+NEXTAUTH_SECRET=generate_with_openssl_rand_base64_32
+NEXTAUTH_URL=http://localhost:3000
+```
+
+### Google OAuth Setup
+
+1. Create a project in Google Cloud Console.
+2. Enable the Gmail API.
+3. Create an OAuth Client ID (Web application type).
+4. Add `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI.
+5. Add the scope `https://www.googleapis.com/auth/gmail.compose` on the OAuth consent screen.
+6. Add your Google account as a test user while the app is in testing mode.
+
+### Running Locally
 
 ```bash
 npm run dev
 ```
 
-Open your browser
+The app will be available at http://localhost:3000.
+
+## Project Structure
 
 ```
-http://localhost:3000
+app/
+  api/
+    auth/[...nextauth]/route.ts   NextAuth configuration
+    generate/route.ts             Email generation endpoint (Groq)
+    gmail/draft/route.ts          Gmail draft creation endpoint
+  providers.tsx                   SessionProvider wrapper
+  layout.tsx
+  page.tsx
+components/
+  GenerateForm.tsx                Input form
+  OutputPanel.tsx                 Generated email display
+  QualityScore.tsx                Email quality score UI
+  CopyButton.tsx                  Copy to clipboard
+  GmailDraftButton.tsx            Gmail draft creation UI
+lib/
+  gmail.ts                        Gmail API helper
+utils/
+  spamScore.ts                    Quality score heuristic
 ```
 
----
+## Notes
 
-# 🎯 Current Workflow
+- The quality score is a heuristic estimate based on length, tone, and personalization patterns. It is not a guarantee of deliverability.
+- The Gmail integration only creates drafts. It does not send emails automatically.
+- While the Google Cloud OAuth consent screen is in testing mode, only test users added manually can sign in.
 
-- Enter recruiter information
-- Add your background
-- Select your target role
-- Choose your outreach purpose
-- Pick your preferred writing tone
-- Generate a personalized recruiter email instantly
+## License
 
----
-
-# 🔮 Upcoming Features
-
-- ✨ AI-generated follow-up emails
-- 📄 Resume upload and parsing
-- 🔗 LinkedIn profile URL parsing
-- 📊 Email quality score
-- 💬 LinkedIn connection request generator
-- 📧 Gmail draft integration
-- 📋 One-click copy
-- 💾 Email history
-- 🔐 Authentication
-- 📈 Usage analytics
-
----
-
-# 💡 Why InboxCraft?
-
-Instead of asking users to write prompts manually, InboxCraft guides them through a structured workflow by combining:
-
-- Recruiter context
-- Candidate background
-- Career objective
-- Communication style
-
-to generate outreach emails that feel more relevant and personalized.
-
----
+MIT
